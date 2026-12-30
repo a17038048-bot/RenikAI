@@ -105,12 +105,8 @@ class ChatHeaderBar(QFrame):
 
         # Git branch pill (fast non-blocking .git/HEAD read)
         self.git_pill = QLabel("")
+        self.git_pill.setObjectName("headerGitPill")
         self.git_pill.setFixedHeight(24)
-        self.git_pill.setStyleSheet(
-            "background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.20);"
-            "border-radius: 6px; color: #7dd3fc; font-size: 10.5px;"
-            "font-family: 'Cascadia Mono', Consolas, monospace; padding: 0 8px;"
-        )
         self.git_pill.setToolTip(tr("Активна Git-гілка робочої папки"))
         self.git_pill.hide()
         layout.addWidget(self.git_pill)
