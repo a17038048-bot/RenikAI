@@ -47,11 +47,13 @@ class CapabilityPackAuditTests(unittest.TestCase):
 
 
 class UIAuditFixesTests(unittest.TestCase):
-    def test_chat_header_bar_has_no_hardcoded_path(self):
+    def test_chat_header_bar_has_no_hardcoded_path_or_inline_git_blue(self):
         src = _read_src("ui", "chat_header_bar.py")
         self.assertNotIn('QPushButton("c:\\\\RenikAI_v0.8.0")', src)
         self.assertNotIn('setText("c:\\\\RenikAI_v0.8.0")', src)
         self.assertIn("self.cloud_btn.setToolTip", src.split("def retranslate_ui")[1])
+        self.assertIn('setObjectName("headerGitPill")', src)
+        self.assertNotIn("#7dd3fc", src)
 
     def test_media_background_does_not_autostart_timer_before_reload(self):
         src = _read_src("ui", "media_background.py")
@@ -66,11 +68,29 @@ class UIAuditFixesTests(unittest.TestCase):
         self.assertIn("frame_timer", ce)
         self.assertIn("voice_card", ce)
 
-    def test_theme_engine_ai_bubble_has_high_readability_opacity(self):
+    def test_theme_engine_ai_bubble_and_clean_studio_skin(self):
         src = _read_src("ui", "theme_engine.py")
         self.assertIn("rgba(13, 17, 26, 0.88)", src)
         self.assertIn("rgba(13, 17, 25, 0.90)", src)
         self.assertNotIn("rgba(13, 17, 26, 0.66)", src)
+        self.assertIn("QLabel#headerGitPill", src)
+        enigma = src.split("def _enigma_liquid_glass_skin(")[1]
+        self.assertNotIn("border-top: 2px solid #ffffff", enigma)
+        self.assertNotIn("stop:0.04 #54607d", enigma)
+
+    def test_floating_composer_uses_theme_palette_and_gates_hud_corners(self):
+        src = _read_src("ui", "floating_composer.py")
+        self.assertIn("ui_mode_is_tactical(self._config)", src)
+        self.assertIn("def refresh_theme(", src)
+        self.assertNotIn("#5ff7ff", src)
+        self.assertNotIn('bg = "#0a0a0f"', src)
+
+    def test_chat_view_welcome_uses_theme_palette_without_ram_telemetry(self):
+        src = _read_src("ui", "chat_view.py")
+        welcome = src.split("def show_welcome(self):")[1].split("def _update_welcome_scale")[0] if "def _update_welcome_scale" in src else src.split("def show_welcome(self):")[1][:6000]
+        self.assertNotIn("rgba(11, 15, 24, 240)", welcome)
+        self.assertNotIn("RAM %s%%", welcome)
+        self.assertNotIn("GlowHoverOverlay(chip", welcome)
 
 
 if __name__ == "__main__":
