@@ -512,10 +512,10 @@ PALETTES = {
     # прохладный бирюзовый акцент, мягкие границы и без агрессивного неона.
     # Рассчитана на длинную работу: код, Blender, монтаж, автоматизация.
     "aurora_studio": {
-        "bg": "#0b0f14", "panel": "#121820", "panel2": "#182029", "toolbar": "#0e141b",
-        "shell": "#0b0f14",
-        "border": "#2b3a4a", "border2": "#1e2833", "text": "#eaf2f8", "muted": "#93a4b5",
-        "ai": "#141b24", "input": "#161e27", "user": "#35d0ba", "white": "#ffffff",
+        "bg": "#091012", "panel": "#10191d", "panel2": "#152126", "toolbar": "#0d1518",
+        "shell": "#091012",
+        "border": "#24373e", "border2": "#18262b", "text": "#ebf7f5", "muted": "#85a4a0",
+        "ai": "#10191d", "input": "#152126", "user": "#35d0ba", "white": "#ffffff",
         "warn": "#f0b46b",
     },
     # RenikAi · God Mode — фирменная тема бренда.
@@ -536,10 +536,10 @@ PALETTES = {
     },
     # Liquid Glass из Enigma CS2: титан, шлифованный металл, зеркальные фасеты и алый неон
     "liquid_glass": {
-        "bg": "#12141c", "panel": "#1d212d", "panel2": "#282e3e", "toolbar": "#1a1d27",
-        "shell": "#12141c",
-        "border": "#3c455b", "border2": "#262b3a", "text": "#f4f6fa", "muted": "#96a1b5",
-        "ai": "#1c202b", "input": "#222735", "user": "#ff3355", "white": "#ffffff",
+        "bg": "#0b0c12", "panel": "#13151f", "panel2": "#191c29", "toolbar": "#10121b",
+        "shell": "#0b0c12",
+        "border": "#282d40", "border2": "#1e2230", "text": "#f3eff2", "muted": "#9893a6",
+        "ai": "#13151f", "input": "#191c29", "user": "#ff3355", "white": "#ffffff",
         "warn": "#ff3355",
     },
     # Mica Blur: эффект матового стекла с глубоким размытием и неоновым свечением
@@ -551,10 +551,10 @@ PALETTES = {
         "warn": "#ff3355",
     },
     "default_dark": {
-        "bg": "#070708", "panel": "#101114", "panel2": "#181a1f", "toolbar": "#0c0d10",
-        "shell": "#070708",
-        "border": "#272a32", "border2": "#1c1f25", "text": "#f1f5f9", "muted": "#8e96a4",
-        "ai": "#111318", "input": "#14161b", "user": "#2F71E3", "white": "#ffffff",
+        "bg": "#0b0e14", "panel": "#121722", "panel2": "#171e2c", "toolbar": "#0f141d",
+        "shell": "#0b0e14",
+        "border": "#242e42", "border2": "#1a2232", "text": "#eef2f8", "muted": "#8b9bb4",
+        "ai": "#121722", "input": "#171e2c", "user": "#38bdf8", "white": "#ffffff",
         "warn": "#ef4444",
     },
     "catppuccin": {
@@ -1243,9 +1243,8 @@ QPushButton#archiveBar:hover {{
     border-bottom: 1px solid {p["border2"]};
 }}
 #settingsCard {{
-    background: {grad_card if is_light else "qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 rgba(28,33,48,220),stop:1 rgba(17,21,31,230))"};
-    border: 1px solid {p["border2"] if is_light else "rgba(255,255,255,0.08)"};
-    border-top: 1px solid {p["border"] if is_light else "rgba(255,255,255,0.16)"};
+    background: {panel};
+    border: 1px solid {p["border2"] if is_light else "rgba(255,255,255,0.09)"};
     border-radius: {card_radius + 2}px;
 }}
 #settingsCard:hover {{
@@ -2090,10 +2089,9 @@ QCheckBox::indicator:checked:hover, QRadioButton::indicator:checked:hover {{
 }}
 #welcomeGrid {{ background: transparent; }}
 #welcomeChip {{
-    background: {grad_card if is_light else "rgba(15, 19, 30, 205)"};
-    border: 1px solid {p["border2"] if is_light else "rgba(255, 255, 255, 0.08)"};
-    border-top: 1px solid {p["border"] if is_light else "rgba(255, 255, 255, 0.14)"};
-    border-radius: {max(9, card_radius - 2)}px;
+    background: {panel};
+    border: 1px solid {p["border2"] if is_light else "rgba(255, 255, 255, 0.09)"};
+    border-radius: {max(10, card_radius)}px;
     min-height: 74px;
     padding: 0px;
     text-align: left;
@@ -2101,8 +2099,32 @@ QCheckBox::indicator:checked:hover, QRadioButton::indicator:checked:hover {{
     font-weight: 600;
 }}
 #welcomeChip:hover {{
-    background: {panel2 if is_light else "rgba(22, 28, 43, 235)"};
-    border-color: {hover_border};
+    background: {panel2};
+    border-color: {accent};
+}}
+QPushButton#welcomeActionBtn, QPushButton#welcomeHubPill {{
+    background: {panel};
+    border: 1px solid {p["border"] if is_light else "rgba(255, 255, 255, 0.10)"};
+    border-radius: 10px;
+    color: {p["muted"]};
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 0 14px;
+    min-height: 30px;
+}}
+QPushButton#welcomeActionBtn:hover, QPushButton#welcomeHubPill:hover {{
+    background: {panel2};
+    border-color: {accent};
+    color: {p["text"]};
+}}
+QLabel#headerGitPill {{
+    background: {panel2};
+    border: 1px solid {p["border"] if is_light else "rgba(255, 255, 255, 0.10)"};
+    border-radius: 6px;
+    color: {accent_text};
+    font-size: 10.5px;
+    font-family: {mono_stack};
+    padding: 0 8px;
 }}
 #bubbleCopy, #bubbleEdit {{
     background: rgba(255, 255, 255, 0.03);
@@ -2381,85 +2403,60 @@ QToolTip {{
 
 
 def _enigma_liquid_glass_skin(accent, p, ctl_radius, card_radius, size, mono_stack) -> str:
-    """Фирменный слой Enigma CS2 · Liquid Glass (серебристый шлифованный металл, титан и жидкое стекло).
-
-    - Шлифованный серебристый металл / титан с зеркальными бликами (#a4b3cf / #c2d0eb)
-    - Стеклянные карточки с верхним металлическим зеркальным фасетом (border-top: 1.5px solid #a4b3cf)
-    - Спокойные акцентные капсулы для активных кнопок и переключателей
-    - Сглаженные слайдеры с серебристым хромированным бегунком
-    - Отсутствие тактических уголков и срезанных краёв
-    """
-    accent_glow = _rgba(accent, 90)
-    accent_dim = _rgba(accent, 45)
-    accent_light = _rgba(accent, 220)
-    accent_border = _rgba(accent, 160)
-    accent_faint = _rgba(accent, 25)
+    """Чистый студийный профиль Liquid Crimson: спокойная тёмная база #0b0c12,
+    плотные карточки #13151f, тонкие рамки 1px без металлических бликов."""
+    accent_ink = ink_on(accent)
+    accent_dim = _rgba(accent, 34)
+    accent_border = _rgba(accent, 140)
     return f'''
-/* === Enigma CS2 · Brushed Silver Steel & Liquid Glass Skin === */
+/* === RenikAI Studio · Liquid Crimson Clean Skin === */
 QMainWindow, QDialog, #appRoot {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #232837,
-        stop:0.02 #4c5772,
-        stop:0.05 #252a3a,
-        stop:0.5 #161822,
-        stop:0.98 #0e1016,
-        stop:1 #2d3342
-    );
-    border: 1px solid #3c455c;
-    border-top: 2px solid #b8c7e2;
-    border-left: 1px solid #586582;
-    border-right: 1px solid #202432;
-    border-bottom: 2px solid #080a0e;
-    color: #f4f6fa;
+    background: {p["bg"]};
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: {p["text"]};
 }}
 
 #topbar {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #2b3142,
-        stop:0.04 #54607d,
-        stop:0.08 #252a39,
-        stop:1 #171923
-    );
-    border-bottom: 1.5px solid #333b4e;
-    border-top: 1.5px solid #c2d0eb;
+    background: {p["panel"]};
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }}
 
 #brand {{
-    color: #ffffff;
+    color: {p["text"]};
     font-weight: 800;
 }}
 
 #brandSub, #hudBadge {{
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    color: #9aa9c7;
-    border-radius: 5px;
+    background: {p["panel2"]};
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: {p["muted"]};
+    border-radius: 6px;
     font-weight: 600;
 }}
 
 #hudBreadcrumb, QLabel#hudBreadcrumb {{
     background: transparent;
     border: 0;
-    color: #94a3b8;
+    color: {p["muted"]};
     font-size: 11.5px;
     font-weight: 600;
     padding: 3px 8px;
 }}
 
 #topCmdPill, QPushButton#topCmdPill {{
-    background: #0d1018;
+    background: {p["panel2"]};
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 8px;
-    color: #94a3b8;
+    color: {p["muted"]};
     font-size: 11.5px;
     font-weight: 500;
     padding: 3px 14px;
 }}
 
 #topCmdPill:hover, QPushButton#topCmdPill:hover {{
-    background: #141926;
+    background: {p["panel2"]};
     border: 1px solid {accent};
-    color: #f1f5f9;
+    color: {p["text"]};
 }}
 
 QPushButton#windowButton, QPushButton#closeButton {{
@@ -2469,115 +2466,82 @@ QPushButton#windowButton, QPushButton#closeButton {{
 }}
 
 QPushButton#windowButton:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #323a4d, stop:1 #1e222d);
-    border: 1px solid #5d6a87;
-    border-top: 1.5px solid #c2d0eb;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.10);
 }}
 
 QPushButton#closeButton:hover {{
-    background: #ff3355;
-    border: 1px solid #ff6680;
-    border-top: 1.5px solid #ffffff;
+    background: #ef4444;
+    border: 1px solid #f87171;
+    color: #ffffff;
 }}
 
 #sidebar {{
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-        stop:0 #1a1d27,
-        stop:0.03 #30374b,
-        stop:0.08 #1c1f2b,
-        stop:0.96 #13151e,
-        stop:1 #384259
-    );
-    border-right: 1.5px solid #48546f;
-    border-top: 1.5px solid #8e9ebb;
+    background: {p["panel"]};
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
 }}
 
 #sidebarSection {{
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 11px;
     font-weight: 700;
-    color: #8b95a8;
-    letter-spacing: 1.4px;
+    color: {p["muted"]};
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     padding: 12px 6px 4px 6px;
     background: transparent;
 }}
 
-/* Кнопка «Новый чат» в стиле Enigma с серебряным металлическим фасетом */
 #sidebar QPushButton#primary, QPushButton#primary {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 {_rgba(accent, 35)},
-        stop:0.06 rgba(255, 255, 255, 0.4),
-        stop:0.14 {_rgba(accent, 55)},
-        stop:0.85 {_rgba(accent, 40)},
-        stop:1 {_rgba(accent, 25)}
-    );
-    border: 1px solid {_rgba(accent, 70)};
-    border-top: 1.5px solid #ffffff;
-    border-bottom: 2px solid {_rgba(accent, 90)};
-    border-radius: 8px;
-    color: #ffffff;
+    background: {accent};
+    border: 1px solid {accent};
+    border-radius: {max(8, ctl_radius)}px;
+    color: {accent_ink};
     font-weight: 700;
     font-size: 13px;
-    letter-spacing: 0.5px;
     padding: 8px 16px;
     min-height: 24px;
 }}
 
 #sidebar QPushButton#primary:hover, QPushButton#primary:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 {_rgba(accent, 55)},
-        stop:0.06 rgba(255, 255, 255, 0.6),
-        stop:0.14 {_rgba(accent, 75)},
-        stop:0.85 {_rgba(accent, 60)},
-        stop:1 {_rgba(accent, 45)}
-    );
-    border: 1px solid #ffffff;
-    color: #ffffff;
+    background: {_mix(accent, "#ffffff", 0.14)};
+    border-color: {_mix(accent, "#ffffff", 0.14)};
+    color: {accent_ink};
 }}
 
 #sidebar QPushButton#primary:pressed, QPushButton#primary:pressed {{
-    background: {_rgba(accent, 85)};
-    border-color: {accent};
+    background: {_mix(accent, "#000000", 0.15)};
 }}
 
 #sidebar QPushButton#primary:disabled, QPushButton#primary:disabled {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #2c1a20,
-        stop:1 #1c1115
-    );
-    border: 1px solid #3d2229;
-    border-top: 1px solid #5a303a;
-    border-bottom: 1px solid #140b0e;
-    color: #8c767c;
+    background: {p["panel2"]};
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: {p["muted"]};
 }}
 
-/* Элементы быстрой навигации сайдбара в стиле Zcode / Antigravity */
 #sidebar QPushButton#sidebarNav, QPushButton#sidebarNav {{
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 7px;
-    color: #a4b3cf;
+    border-radius: 8px;
+    color: {p["muted"]};
     font-size: 12.5px;
     font-weight: 500;
     text-align: left;
     padding: 6px 12px;
     min-height: 20px;
 }}
+
 #sidebar QPushButton#sidebarNav:hover, QPushButton#sidebarNav:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(58, 68, 92, 0.45), stop:1 rgba(30, 34, 46, 0.45));
-    border: 1px solid #363e52;
-    border-top: 1.2px solid #7d8ea9;
-    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: {p["text"]};
 }}
 
-/* Переключатель сворачиваемой панели инструментов */
 #sidebar QPushButton#sidebarToggle, QPushButton#sidebarToggle {{
     background: transparent;
-    border: 1px solid #282f3f;
-    border-top: 1.2px solid #4a5670;
-    border-radius: 6px;
-    color: #8b95a8;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 7px;
+    color: {p["muted"]};
     font-size: 11px;
     font-weight: 600;
     text-align: left;
@@ -2585,25 +2549,18 @@ QPushButton#closeButton:hover {{
     min-height: 18px;
     margin-top: 2px;
 }}
+
 #sidebar QPushButton#sidebarToggle:hover, QPushButton#sidebarToggle:hover {{
-    background: rgba(45, 52, 70, 0.5);
-    border-color: #586584;
-    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: {p["text"]};
 }}
 
-/* Вторичные кнопки сайдбара — шлифованные металлические пластины */
 #sidebar QPushButton {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #292f40,
-        stop:0.04 #495470,
-        stop:0.08 #252a39,
-        stop:1 #171922
-    );
-    border: 1px solid #3c455b;
-    border-top: 1.5px solid #8e9ebb;
-    border-bottom: 1.5px solid #0d0f14;
+    background: {p["panel2"]};
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 8px;
-    color: #dbe2ef;
+    color: {p["text"]};
     font-size: 13px;
     font-weight: 600;
     text-align: left;
@@ -2618,42 +2575,31 @@ QPushButton#closeButton:hover {{
 }}
 
 #sidebar QPushButton:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #343c52,
-        stop:0.04 #5b688c,
-        stop:0.08 #2d3447,
-        stop:1 #1c202c
-    );
-    border: 1px solid #586584;
-    border-top: 1.5px solid #c2d0eb;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     color: #ffffff;
 }}
 
 #sidebar QPushButton:checked, #sidebar QPushButton:pressed {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {_rgba(accent, 90)}, stop:1 {_rgba(accent, 40)});
-    border: 1px solid {accent};
-    border-top: 1px solid {accent_light};
-    color: #ffffff;
+    background: {accent_dim};
+    border: 1px solid {accent_border};
+    color: {p["text"]};
 }}
 
-/* Поле поиска в сайдбаре */
 #sidebar QLineEdit {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #1a1c25, stop:1 #14161f);
-    border: 1px solid #363c4e;
-    border-top: 1.5px solid #5a637a;
+    background: {p["panel2"]};
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 8px;
-    color: #ffffff;
+    color: {p["text"]};
     padding: 7px 12px;
     font-size: 12px;
 }}
 
 #sidebar QLineEdit:focus {{
     border: 1px solid {accent};
-    border-top: 1.5px solid #ffffff;
-    background: #1e212d;
+    background: {p["bg"]};
 }}
 
-/* Список чатов */
 #sidebar QListWidget {{
     background: transparent;
     border: 0;
@@ -2662,8 +2608,8 @@ QPushButton#closeButton:hover {{
 #sidebar QListWidget::item {{
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 7px;
-    color: #9ea8bc;
+    border-radius: 8px;
+    color: {p["muted"]};
     padding: 0px;
     margin: 1px 2px;
     font-size: 12px;
@@ -2671,72 +2617,45 @@ QPushButton#closeButton:hover {{
 }}
 
 #sidebar QListWidget::item:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(58, 68, 92, 0.35), stop:1 rgba(30, 34, 46, 0.35));
-    border: 1px solid #4a5773;
-    border-left: 2.5px solid {accent};
-    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: {p["text"]};
 }}
 
 #sidebar QListWidget::item:selected {{
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-        stop:0 {_rgba(accent, 22)},
-        stop:0.45 {_rgba(accent, 10)},
-        stop:1 {_rgba(accent, 3)}
-    );
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: {p["panel2"]};
+    border: 1px solid {accent_border};
     border-left: 3px solid {accent};
-    color: #e6edf7;
+    color: {p["text"]};
     font-weight: 600;
 }}
 
-/* Верхняя панель (Header / Toolbar) — титановый профиль */
 #toolbar {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #2a3041,
-        stop:0.03 #4e5a77,
-        stop:0.07 #252a3a,
-        stop:1 #161822
-    );
-    border-bottom: 1.5px solid #353d52;
-    border-top: 1.5px solid #8e9ebb;
+    background: {p["panel"]};
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }}
 
 #toolbar QPushButton, #toolbar QComboBox {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #262c3c,
-        stop:0.04 #434e6a,
-        stop:0.08 #232836,
-        stop:1 #171922
-    );
-    border: 1px solid #3c455c;
-    border-top: 1.5px solid #8e9ebb;
-    border-bottom: 1.5px solid #0d0f14;
+    background: {p["panel2"]};
+    border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 8px;
-    color: #dbe2ef;
+    color: {p["text"]};
     padding: 6px 12px;
 }}
 
 #toolbar QPushButton:hover, #toolbar QComboBox:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #30374b,
-        stop:0.04 #546284,
-        stop:0.08 #2b3142,
-        stop:1 #1c1f2b
-    );
-    border: 1px solid #556281;
-    border-top: 1.5px solid #c2d0eb;
-    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid {accent_border};
 }}
 
-/* Вкладки рабочей области */
 #workspaceTabBar {{
-    background: #111319;
-    border-bottom: 1px solid #282c39;
+    background: {p["toolbar"]};
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }}
 
 QTabBar#workspaceTabs::tab {{
     background: transparent;
-    color: #828a9c;
+    color: {p["muted"]};
     border: 0;
     border-bottom: 2px solid transparent;
     padding: 8px 14px;
@@ -2745,177 +2664,119 @@ QTabBar#workspaceTabs::tab {{
 }}
 
 QTabBar#workspaceTabs::tab:hover {{
-    color: #ffffff;
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 0.08), stop:1 rgba(255, 255, 255, 0.02));
-    border-top: 1.2px solid rgba(255, 255, 255, 0.16);
+    color: {p["text"]};
+    background: rgba(255, 255, 255, 0.04);
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
 }}
 
 QTabBar#workspaceTabs::tab:selected {{
-    color: #f8fafc;
-    background: rgba(20, 24, 34, 240);
+    color: {p["text"]};
+    background: {p["panel"]};
     border-bottom: 2px solid {accent};
-    border-top: 1px solid rgba(255, 255, 255, 0.10);
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
 }}
 
 QPushButton#tabCloseButton:hover {{
-    background: rgba(239, 68, 68, 0.25);
-    color: #ff6b6b;
+    background: rgba(239, 68, 68, 0.22);
+    color: #fca5a5;
     border-radius: 4px;
 }}
 
 QPushButton#newTabButton:hover {{
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    background: rgba(255, 255, 255, 0.09);
+    color: {p["text"]};
     border-radius: 4px;
 }}
 
-/* Поле ввода (Composer) — Google Antigravity matte obsidian floating card */
 #composer {{
-    background: rgba(21, 24, 33, 246);
+    background: {p["panel"]};
     border: 1px solid rgba(255, 255, 255, 0.10);
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 16px;
+    border-radius: 14px;
 }}
 
 #composer:focus-within {{
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    border: 1px solid {accent_border};
 }}
 
-/* Кнопка отправки */
 QPushButton#sendButton {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 {accent_light},
-        stop:0.06 #ffffff,
-        stop:0.14 {accent},
-        stop:0.85 {_rgba(accent, 200)},
-        stop:1 {_rgba(accent, 150)}
-    );
+    background: {accent};
     border: 1px solid {accent};
-    border-top: 1.5px solid #ffffff;
-    border-bottom: 2px solid {_rgba(accent, 100)};
     border-radius: 8px;
-    color: #ffffff;
+    color: {accent_ink};
+    font-weight: 700;
 }}
 
 QPushButton#sendButton:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #ff6685,
-        stop:0.06 #ffffff,
-        stop:0.14 #ff4766,
-        stop:0.85 #e5244b,
-        stop:1 #a1102c
-    );
-    border-color: #ffffff;
+    background: {_mix(accent, "#ffffff", 0.15)};
+    border-color: {_mix(accent, "#ffffff", 0.15)};
 }}
 
-/* Чипы подсказок над полем ввода (спокойный Obsidian pill) */
 .chip, QPushButton#chip, QPushButton#modeButton, QWidget#chipsRow QPushButton {{
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 12px;
-    color: #cbd5e1;
+    background: {p["panel2"]};
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 8px;
+    color: {p["muted"]};
     padding: 5px 12px;
 }}
 
 .chip:hover, QPushButton#chip:hover, QPushButton#modeButton:hover, QWidget#chipsRow QPushButton:hover {{
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.20);
-    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: {accent_border};
+    color: {p["text"]};
 }}
 
-/* Статусная строка внизу окна */
 #statusBar, QStatusBar {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #181b25, stop:1 #0c0e13);
-    border-top: 1px solid #2e3447;
-    color: #8b95a8;
+    background: {p["toolbar"]};
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: {p["muted"]};
     font-size: 11px;
 }}
 
-/* Карточки параметров и панелей в стиле Enigma — серебристый металл */
 .card, .panel, .glassCard, #gameVisualCard, .enigmaCard, #enigmaCard, #settingsCard {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #282e3e,
-        stop:0.03 #4a5672,
-        stop:0.07 #242938,
-        stop:0.6 #1a1d27,
-        stop:1 #12141c
-    );
-    border: 1px solid #3c455c;
-    border-top: 1.5px solid #a4b3cf;
-    border-left: 1px solid #586582;
-    border-right: 1px solid #252937;
-    border-bottom: 2px solid #090b10;
+    background: {p["panel"]};
+    border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 12px;
 }}
 
-/* Приветственный экран в стиле Enigma CS2 */
 #statusChip {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #2f3547,
-        stop:0.04 #54607d,
-        stop:0.08 #2b3040,
-        stop:1 #191c26
-    );
-    border: 1px solid #48536d;
-    border-top: 1.5px solid #c2d0eb;
-    border-bottom: 1.5px solid #0d0f14;
-    border-radius: 12px;
-    color: #e4eaf6;
-    padding: 4px 14px;
-    font-weight: 700;
+    background: {p["panel2"]};
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 8px;
+    color: {p["text"]};
+    padding: 4px 12px;
+    font-weight: 600;
     font-size: 11px;
-    letter-spacing: 1.2px;
 }}
 
 #welcomeLogo {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #32394c,
-        stop:0.03 #616f8f,
-        stop:0.08 #2e3447,
-        stop:0.5 #212534,
-        stop:1 #141721
-    );
-    border: 1px solid #4a5570;
-    border-top: 2px solid #dce8ff;
-    border-bottom: 2px solid #080a0e;
-    border-radius: 12px;
-    color: #ffffff;
+    background: {p["panel2"]};
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+    color: {accent};
     font-size: 26px;
     font-weight: 800;
 }}
 
 #welcomeTitle {{
-    color: #e7edf6;
-    font-size: 22px;
+    color: {p["text"]};
+    font-size: 24px;
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.2px;
 }}
 
 #welcomeSub {{
-    color: #9aa5b9;
-    font-size: 12px;
+    color: {p["muted"]};
+    font-size: 12.5px;
     font-weight: 500;
 }}
 
 #welcomeChip, QPushButton#welcomeChip {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #2a3040,
-        stop:0.03 #525f7e,
-        stop:0.07 #272c3d,
-        stop:0.6 #1c1f2b,
-        stop:1 #141620
-    );
-    border: 1px solid #3c455c;
-    border-top: 1.5px solid #a8b8d8;
-    border-left: 1px solid #586582;
-    border-right: 1px solid #202432;
-    border-bottom: 2px solid #0a0c10;
-    border-radius: 8px;
-    color: #dbe2ef;
+    background: {p["panel"]};
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    color: {p["text"]};
     font-weight: 600;
     font-size: 12px;
     padding: 0px;
@@ -2923,72 +2784,38 @@ QPushButton#sendButton:hover {{
 }}
 
 #welcomeChip:hover, QPushButton#welcomeChip:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #353d52,
-        stop:0.03 #637398,
-        stop:0.07 #32384c,
-        stop:0.6 #232736,
-        stop:1 #181b26
-    );
-    border: 1px solid #5a6887;
-    border-top: 2px solid #ffffff;
+    background: {p["panel2"]};
+    border: 1px solid {accent};
     color: #ffffff;
 }}
 
-/* Инструментальные панели агента и консоли */
 #agentbar, #consolebar {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #232837,
-        stop:0.03 #414b63,
-        stop:0.07 #1f2331,
-        stop:1 #141620
-    );
-    border-bottom: 1.5px solid #2c3344;
-    border-top: 1px solid #566380;
+    background: {p["panel"]};
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }}
 
 #agentbar QPushButton, #consolebar QPushButton {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #282e3e,
-        stop:0.04 #4a5673,
-        stop:0.08 #252a38,
-        stop:1 #171922
-    );
-    border: 1px solid #3c455c;
-    border-top: 1.5px solid #8e9ebb;
-    border-bottom: 1.5px solid #0d0f14;
-    border-radius: 6px;
-    color: #dbe2ef;
+    background: {p["panel2"]};
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 7px;
+    color: {p["muted"]};
     padding: 5px 11px;
     font-weight: 600;
     font-size: 12px;
 }}
 
 #agentbar QPushButton:hover, #consolebar QPushButton:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #323a4d,
-        stop:0.04 #596788,
-        stop:0.08 #2d3345,
-        stop:1 #1c202c
-    );
-    border: 1px solid #586584;
-    border-top: 1.5px solid #c2d0eb;
-    color: #ffffff;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: {p["text"]};
 }}
 
 #agentbar QPushButton:checked, #consolebar QPushButton:checked {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 {accent},
-        stop:0.06 #ffffff,
-        stop:0.14 {_rgba(accent, 220)},
-        stop:1 {_rgba(accent, 160)}
-    );
+    background: {accent_dim};
     border: 1px solid {accent};
-    border-top: 1.5px solid #ffffff;
-    color: #ffffff;
+    color: {p["text"]};
 }}
 
-/* Ультратонкие парящие скроллбары в стиле современных IDE */
 QScrollBar:vertical {{
     background: transparent;
     width: 6px;
@@ -3003,7 +2830,7 @@ QScrollBar::handle:vertical {{
 }}
 
 QScrollBar::handle:vertical:hover {{
-    background: rgba(255, 255, 255, 0.28);
+    background: {accent};
 }}
 
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
@@ -3027,7 +2854,7 @@ QScrollBar::handle:horizontal {{
 }}
 
 QScrollBar::handle:horizontal:hover {{
-    background: rgba(255, 255, 255, 0.28);
+    background: {accent};
 }}
 
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal,
@@ -3037,103 +2864,67 @@ QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {{
     border: 0;
 }}
 
-/* Кнопки-пилюли горячих клавиш [ N ], [ Alt ] */
 QLabel#keyBadge, .keyBadge, QPushButton#keyBadge {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 {accent_light},
-        stop:0.06 #ffffff,
-        stop:0.14 {accent},
-        stop:1 {_rgba(accent, 180)}
-    );
-    color: #ffffff;
+    background: {accent};
+    color: {accent_ink};
     border: 1px solid {accent};
-    border-top: 1.5px solid #ffffff;
-    border-bottom: 2px solid {_rgba(accent, 120)};
     border-radius: 5px;
     padding: 3px 8px;
     font-weight: 700;
     font-size: 11px;
 }}
 
-/* Серебристые цифровые индикаторы */
 QLabel#valueBadge, .valueBadge {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #2f3547,
-        stop:0.05 #54607d,
-        stop:0.1 #2b3040,
-        stop:1 #191c26
-    );
-    color: #f0f4fc;
-    border: 1px solid #48536d;
-    border-top: 1.5px solid #a4b3cf;
-    border-bottom: 1.5px solid #0d0f14;
-    border-radius: 4px;
+    background: {p["panel2"]};
+    color: {p["text"]};
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 5px;
     padding: 3px 8px;
     font-size: 11px;
     font-family: {mono_stack};
-    font-weight: 700;
+    font-weight: 600;
 }}
 
-/* Тонкие горизонтальные слайдеры с хромированным бегунком */
 QSlider::groove:horizontal {{
     height: 4px;
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0a0c10, stop:1 #222634);
-    border: 1px solid #383e52;
-    border-bottom: 1px solid #4a546d;
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 2px;
 }}
 
 QSlider::sub-page:horizontal {{
     height: 4px;
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {accent}, stop:1 {accent_light});
+    background: {accent};
     border-radius: 2px;
 }}
 
 QSlider::handle:horizontal {{
-    width: 16px;
-    height: 16px;
-    margin: -6px 0;
-    background: qradialgradient(cx:0.35, cy:0.35, radius:0.65, fx:0.3, fy:0.3,
-        stop:0 #ffffff,
-        stop:0.3 #eef3fb,
-        stop:0.75 #b8c4d8,
-        stop:1 #7d8b9f
-    );
-    border: 1px solid #ffffff;
-    border-bottom: 1px solid #6b778d;
-    border-radius: 8px;
+    width: 14px;
+    height: 14px;
+    margin: -5px 0;
+    background: #ffffff;
+    border: 2px solid {accent};
+    border-radius: 7px;
 }}
 
-QSlider::handle:horizontal:hover {{
-    background: qradialgradient(cx:0.35, cy:0.35, radius:0.65, fx:0.3, fy:0.3,
-        stop:0 #ffffff,
-        stop:0.4 {accent_light},
-        stop:0.8 {accent},
-        stop:1 {accent}
-    );
-    border: 1.5px solid #ffffff;
-}}
-
-/* Сообщения в чате (Obsidian Studio Bubbles) */
 #userBubble {{
-    background: rgba(27, 29, 36, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: {p["panel2"]};
+    border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 12px 12px 5px 12px;
     padding: 10px 14px;
 }}
 
 #userBubble QLabel {{
-    color: #e4ebf5;
+    color: {p["text"]};
     font-size: 13px;
 }}
 
 #userBubble #bubbleHeader {{
-    color: #8296b0;
+    color: {p["muted"]};
     font-weight: 600;
 }}
 
 #userBubble:hover {{
-    border-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.15);
 }}
 
 #aiBubble {{
@@ -3143,17 +2934,13 @@ QSlider::handle:horizontal:hover {{
     padding: 12px 16px;
 }}
 
-#aiBubble:hover {{
-    border-color: rgba(255, 255, 255, 0.10);
-}}
-
 #aiBubble QLabel {{
-    color: #e4ebf5;
+    color: {p["text"]};
     font-size: 13px;
 }}
 
 #aiBubble #bubbleHeader {{
-    color: #8293aa;
+    color: {p["muted"]};
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.4px;
@@ -3164,458 +2951,26 @@ QSlider::handle:horizontal:hover {{
     border: 0;
 }}
 
-/* Инструменты композера — минималистичный Google Antigravity стиль без тяжёлых рамок */
 #composer QPushButton {{
     background: transparent;
     border: 0;
     border-radius: 10px;
-    color: #94a3b8;
+    color: {p["muted"]};
     padding: 4px 8px;
     font-size: 12px;
 }}
 
 #composer QPushButton:hover {{
-    background: rgba(255, 255, 255, 0.08);
-    border: 0;
-    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.06);
+    color: {p["text"]};
 }}
 
-#composer QPushButton#composerIconBtn {{
-    text-align: center;
-    padding: 0px;
-    border-radius: 14px;
-}}
-
-#composer QPushButton#composerChip, QPushButton#composerChip, #composer QPushButton#chip {{
-    background: transparent;
-    border: 0;
-    border-radius: 8px;
-    color: #94a3b8;
-    padding: 4px 8px;
-    font-size: 11.5px;
-    font-weight: 500;
-}}
-
-#composer QPushButton#composerChip:hover, QPushButton#composerChip:hover, #composer QPushButton#chip:hover {{
-    background: rgba(255, 255, 255, 0.07);
-    border: 0;
-    color: #f8fafc;
-}}
-
-/* === Enigma CS2 Settings Suite & Antigravity Ergonomics === */
-#dialogHeader {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #2b3142,
-        stop:0.04 #54607d,
-        stop:0.08 #252a39,
-        stop:1 #171923
-    );
-    border-bottom: 1.5px solid #333b4e;
-    border-top: 1.5px solid #c2d0eb;
-}}
-
-#dialogHeader QLabel#pageTitle {{
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-}}
-
-#dialogHeader QLabel[muted="true"] {{
-    color: #8b95a8;
-    font-size: 11.5px;
-    margin-left: 8px;
-}}
-
-#dialogHeader QPushButton#closeButton {{
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    color: #a4b3cf;
-    font-size: 18px;
-    font-weight: 400;
-}}
-
-#dialogHeader QPushButton#closeButton:hover {{
-    background: #ff3355;
-    border: 1px solid #ff6680;
-    border-top: 1.5px solid #ffffff;
-    color: #ffffff;
-}}
-
-#settingsSidebar {{
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-        stop:0 #1a1d27,
-        stop:0.03 #30374b,
-        stop:0.08 #1c1f2b,
-        stop:0.96 #13151e,
-        stop:1 #353d52
-    );
-    border-right: 1.5px solid #3c455c;
-    border-top: 1.5px solid #8e9ebb;
-}}
-
-QLineEdit#settingsSearch {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #181a24, stop:1 #12141c);
-    border: 1px solid #363c4e;
-    border-top: 1.5px solid #5a637a;
-    border-radius: 7px;
-    color: #ffffff;
-    padding: 6px 11px;
-    font-size: 12px;
-    selection-background-color: {accent};
-}}
-
-QLineEdit#settingsSearch:focus {{
-    border: 1px solid {accent};
-    border-top: 1.5px solid #ffffff;
-    background: #1b1e2b;
-}}
-
-QListWidget#providerList {{
-    background: transparent;
-    border: 0;
-    outline: none;
-    padding: 4px 2px;
-}}
-
-QListWidget#providerList::item {{
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    color: #9aa5b9;
-    padding: 6px 10px;
-    margin: 1.5px 2px;
-    font-size: 12.5px;
-    font-weight: 600;
-    min-height: 20px;
-}}
-
-QListWidget#providerList::item:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 rgba(255, 255, 255, 0.06), stop:1 rgba(255, 255, 255, 0.02));
-    border: 1px solid rgba(164, 179, 207, 0.25);
-    color: #ffffff;
-}}
-
-QListWidget#providerList::item:selected {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 {_rgba(accent, 80)},
-        stop:1 {_rgba(accent, 30)}
-    );
-    border: 1px solid {accent};
-    border-top: 1.2px solid {accent_light};
-    border-left: 3.5px solid {accent};
-    border-radius: 6px;
-    color: #ffffff;
-    font-weight: 700;
-}}
-
-QLabel#sectionHeader, .sectionHeader, #sidebarSection {{
-    color: #7f8c9f;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    padding: 10px 8px 3px 8px;
-    background: transparent;
-}}
-
-#settingsCard {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #141926,
-        stop:1 #0d1019
-    );
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 11px;
-}}
-
-#settingsCard QLineEdit, #settingsCard QSpinBox, #settingsCard QDoubleSpinBox, #settingsCard QComboBox {{
-    background: #0a0d15;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 7px;
-    color: #e4eaf6;
-    padding: 5px 10px;
-    min-height: 22px;
-    font-size: 12px;
-}}
-
-#settingsCard QLineEdit:focus, #settingsCard QSpinBox:focus, #settingsCard QComboBox:focus {{
-    border: 1px solid {accent};
-    background: #101522;
-    color: #ffffff;
-}}
-
-#settingsCard QComboBox::drop-down {{
-    border: 0;
-    width: 22px;
-}}
-
-#settingsCard QComboBox QAbstractItemView {{
-    background: #14151a;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 12px;
-    color: #e4eaf6;
-    selection-background-color: rgba(255, 255, 255, 0.10);
-    selection-color: #ffffff;
-    outline: 0;
-    padding: 5px;
-}}
-
-QDialog QPushButton {{
-    background: rgba(24, 27, 36, 235);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 9px;
-    color: #dbe2ef;
-    min-height: 20px;
-    padding: 5px 13px;
-    font-size: 12px;
-    font-weight: 600;
-}}
-
-QDialog QPushButton:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #323a4d,
-        stop:0.04 #596788,
-        stop:0.08 #2d3345,
-        stop:1 #1c202c
-    );
-    border: 1px solid #586584;
-    border-top: 1.5px solid #c2d0eb;
-    color: #ffffff;
-}}
-
-QDialog QPushButton#primary {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 {_rgba(accent, 45)},
-        stop:0.06 rgba(255, 255, 255, 0.4),
-        stop:0.14 {_rgba(accent, 65)},
-        stop:0.85 {_rgba(accent, 50)},
-        stop:1 {_rgba(accent, 35)}
-    );
-    border: 1px solid {_rgba(accent, 80)};
-    border-top: 1.5px solid #ffffff;
-    border-bottom: 2px solid {_rgba(accent, 95)};
-    border-radius: 7px;
-    color: #ffffff;
-    font-weight: 700;
-    padding: 7px 22px;
-}}
-
-QDialog QPushButton#primary:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 {_rgba(accent, 65)},
-        stop:0.06 rgba(255, 255, 255, 0.6),
-        stop:0.14 {_rgba(accent, 80)},
-        stop:0.85 {_rgba(accent, 65)},
-        stop:1 {_rgba(accent, 50)}
-    );
-    border-color: #ffffff;
-}}
-
-/* Розділювачі QSplitter */
-QSplitter::handle {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #1a1d27, stop:0.5 #2a3142, stop:1 #14161f);
-    border: 1px solid #333d52;
-    border-top: 1px solid #7d8ea9;
-}}
-
-QSplitter::handle:horizontal {{
-    width: 3px;
-}}
-
-QSplitter::handle:vertical {{
-    height: 3px;
-}}
-
-QSplitter::handle:hover {{
-    background: {accent};
-    border-color: {accent_light};
-}}
-
-/* Заголовки таблиць QHeaderView */
-QHeaderView::section {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #252a38, stop:1 #171922);
-    color: #c2d0eb;
-    border: 0;
-    border-bottom: 1.5px solid #3c455c;
-    border-right: 1px solid #282f40;
-    padding: 6px 10px;
-    font-weight: 700;
-    font-size: 11px;
-    font-family: 'Cascadia Mono', Consolas, monospace;
-    letter-spacing: 0.5px;
-}}
-
-/* Таблиці QTableWidget */
-QTableWidget, QTableView {{
-    background: #11131a;
-    border: 1px solid #282f40;
-    border-radius: 8px;
-    gridline-color: #1e2230;
-    color: #dbe2ef;
-    selection-background-color: {_rgba(accent, 60)};
-    selection-color: #ffffff;
-}}
-
-QTableWidget::item, QTableView::item {{
-    padding: 6px 8px;
-}}
-
-QTableWidget::item:selected, QTableView::item:selected {{
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-        stop:0 {_rgba(accent, 70)},
-        stop:0.5 {_rgba(accent, 30)},
-        stop:1 {_rgba(accent, 10)}
-    );
-    color: #ffffff;
-}}
-
-QMenu {{
-    background: #14151a;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 12px;
-    padding: 5px;
-}}
-
-QMenu::item {{
-    background: transparent;
-    color: #dbe2ef;
-    padding: 5px 20px 5px 12px;
-    border-radius: 7px;
-    margin: 1px 2px;
-    min-height: 22px;
-    font-size: 12px;
-}}
-
-QMenu::item:selected {{
-    background: rgba(255, 255, 255, 0.09);
-    color: #ffffff;
-    font-weight: 600;
-}}
-
-QMenu::item:disabled {{
-    color: #5d677d;
-    background: transparent;
-}}
-
-QMenu::separator {{
-    height: 1px;
-    background: rgba(255, 255, 255, 0.08);
-    margin: 5px 8px;
-}}
-
-QToolTip {{
-    background: #101420;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 7px;
-    color: #f0f4fc;
-    padding: 6px 10px;
-    font-size: 11.5px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}}
-
-/* Панель ходу думок та дій агента (ProcessPanel) */
-#processPanel {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 rgba(35, 41, 57, 0.78),
-        stop:0.04 rgba(61, 71, 95, 0.78),
-        stop:0.08 rgba(31, 35, 49, 0.78),
-        stop:1 rgba(18, 20, 28, 0.78)
-    );
-    border: 1px solid #363e52;
-    border-top: 1.2px solid #7d8ea9;
-    border-bottom: 1.5px solid #0d0f14;
-    border-radius: 8px;
-    padding: 6px 10px;
-    margin: 4px 0 8px 0;
-}}
-
-#processPanel QToolButton {{
-    background: transparent;
-    border: none;
-    color: #a4b3cf;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    padding: 2px 4px;
-}}
-
-#processPanel QToolButton:hover {{
-    color: #ffffff;
-}}
-
-#processLive {{
-    color: #e2e8f0;
-    font-size: 11.5px;
-    font-family: 'Cascadia Mono', 'Segoe UI', Consolas, monospace;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-}}
-
-#processThought {{
-    color: #94a3b8;
-    font-size: 11.5px;
-    font-style: italic;
-    padding: 4px 8px;
-    background: rgba(14, 16, 23, 0.65);
-    border-left: 2px solid {accent};
-    border-radius: 4px;
-    margin: 3px 0;
-}}
-
-/* Кнопка копіювання, редагування та відкату повідомлення (м'яка капсула) */
-#bubbleCopy, #bubbleEdit {{
-    background: rgba(24, 27, 35, 215);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 9px;
-    color: #b4c0d4;
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 2px 9px;
-}}
-
-#bubbleCopy:hover, #bubbleEdit:hover {{
-    background: rgba(38, 44, 58, 235);
-    border: 1px solid {accent};
-    color: #f8fafc;
-}}
-
-#bubbleUndo {{
-    background: rgba(24, 27, 35, 228);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 11px;
-    color: #d7dfeb;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 2px 11px;
-}}
-
-#bubbleUndo:hover {{
-    background: rgba(38, 44, 58, 242);
-    border: 1px solid {accent};
-    color: #ffffff;
-}}
-
-#attachmentChip {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 #252a38,
-        stop:0.08 #3b445a,
-        stop:0.15 #212532,
-        stop:1 #151821
-    );
-    border: 1px solid #363e52;
-    border-top: 1.2px solid #7d8ea9;
-    border-radius: 6px;
-    color: #dbe2ef;
-    padding: 3px 8px;
-    font-size: 11px;
+#composer QPushButton:checked {{
+    background: {accent_dim};
+    color: {p["text"]};
 }}
 '''
 
-
-# Backward-compatible default (uses a stub config so the module is importable
-# even before the real config manager is wired up).
 class _DefaultConfig:
     def get(self, key, default=None):
         return default
