@@ -1,15 +1,17 @@
-# RenikAI — Audit Fixes & UI Contrast Patch (v0.10.0)
+# RenikAI — Studio Design & Stability Patch (v0.10.0)
 
-Патч исправлений безопасности, производительности и визуальной читаемости для клиентского кода RenikAI (`RenikAI_v0.8.0` / ветка `0.10.0`):
+Патч редизайну інтерфейсу, безпеки та продуктивності для настільного клієнта RenikAI (`RenikAI_v0.8.0` / гілка `0.10.0`):
 
-1. `ui/chat_header_bar.py` — удалён жёстко вшитый путь `c:\RenikAI_v0.8.0` в кнопке рабочей папки; добавлен перевод подсказки `cloud_btn` в `retranslate_ui()`.
-2. `ui/theme_engine.py` — повышена плотность фона `#aiBubble` в тёмных темах (`0.66 -> 0.88`, Enigma `0.72 -> 0.90`) и усилена 1px рамка для чёткой читаемости текста поверх 3D-фона.
-3. `ui/main_window.py` — при сворачивании окна в `changeEvent` останавливаются `media_background`, `frame_timer` и таймер 3D-аватара (`voice_card` / `voice_avatar`).
-4. `ui/media_background.py` — в `__init__` задаётся интервал таймера без принудительного старта 30fps до проверки `_any_animation()` в `reload()`.
-5. `core/capability_pack.py` — добавлен лимит размера пакета моста (`MAX_BRIDGE_BYTES = 16 MiB`), опциональный токен `RENIK_BRIDGE_TOKEN` и валидация `_shell_command` (запрет пустых строк, NUL, CR/LF).
-6. `core/elevation.py` — временная папка/скрипт UAC получают права `0o700`/`0o600`, проверяется отсутствие symlink у `answer`, а `finally` гарантирует удаление через `shutil.rmtree`.
+1. `ui/theme_engine.py` — оновлено палітри `aurora_studio`, `default_dark` та `liquid_glass`; прибрано шумні металеві градієнти й білі 2px-рамки в `_enigma_liquid_glass_skin`; підвищено щільність `#aiBubble` (`0.66 -> 0.88`, Enigma `0.72 -> 0.90`); додано стилізацію `#headerGitPill` і `#welcomeActionBtn` під активну тему.
+2. `ui/floating_composer.py` — поле вводу повністю адаптується під активну тему (`PALETTES`, `accent_quad`, `ink_on`), прибрано жорстко вшиті темні кольори `#0a0a0f` / `#5ff7ff`, рамки `HudCorners` вмикаються лише в режимі `tactical`, додано `refresh_theme()`.
+3. `ui/chat_view.py` — екран привітання `show_welcome()` бере кольори з активної теми (світлої й темної), прибрано зайву телеметрію `RAM %` та жорстко вшитий синій `#4da3ff`.
+4. `ui/chat_header_bar.py` — видалено жорстко вшитий шлях `c:\RenikAI_v0.8.0`, додано переклад `cloud_btn`, а `git_pill` переведено на `headerGitPill`.
+5. `ui/main_window.py` — при згортанні вікна в `changeEvent` зупиняються `media_background`, `frame_timer` і таймер 3D-аватара.
+6. `ui/media_background.py` — у `__init__` задається інтервал таймера без передчасного старту 30fps до `reload()`.
+7. `core/capability_pack.py` — ліміт `MAX_BRIDGE_BYTES = 16 MiB`, токен `RENIK_BRIDGE_TOKEN` і валідація `_shell_command`.
+8. `core/elevation.py` — права `0o700`/`0o600`, перевірка symlink і гарантоване очищення у `finally`.
 
-## Проверка
+## Перевірка
 
 ```bash
 python3 -W error tests/test_audit_fixes.py
